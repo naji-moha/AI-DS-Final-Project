@@ -1,0 +1,5 @@
+Model,MAE,RMSE,R2
+Per-Worker Mean Baseline,0.016153,0.018756,0.242239
+Linear Regression,0.006021,0.007387,0.882441
+Random Forest,0.000963,0.001276,0.99649
+Gradient Boosting,0.000909,0.001183,0.996988
