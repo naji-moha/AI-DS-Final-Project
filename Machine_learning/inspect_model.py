@@ -1,7 +1,10 @@
 
 import joblib
+import os
+import sys
 
-model = joblib.load("models/gradient_boosting_model.pkl")
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+model = joblib.load(os.path.join(PROJECT_ROOT, "models", "gradient_boosting_model.pkl"))
 
 print("MODEL INFORMATION")
 print("=" * 40)

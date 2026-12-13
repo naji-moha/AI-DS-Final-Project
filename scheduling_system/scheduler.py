@@ -1,6 +1,12 @@
 
 import pandas as pd
 import joblib
+import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from workers.worker import Worker
 
@@ -10,7 +16,7 @@ class MLScheduler:
     def __init__(self):
 
         self.model = joblib.load(
-            "models/gradient_boosting_model.pkl"
+            os.path.join(PROJECT_ROOT, "models", "gradient_boosting_model.pkl")
         )
 
         self.workers = {

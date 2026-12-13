@@ -3,11 +3,16 @@ import pandas as pd
 import joblib
 import os
 import random
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from scheduling_system.run_experiments import ExperimentRunner
 
 # Load trained model
-model = joblib.load("models/gradient_boosting_model.pkl")
+model = joblib.load(os.path.join(PROJECT_ROOT, "models", "gradient_boosting_model.pkl"))
 
 TASKS = [
     ("TASK-001", 5), ("TASK-002", 10), ("TASK-003", 20),
@@ -144,15 +149,16 @@ if __name__ == "__main__":
     print("=" * 80)
     print(summary.to_string(index=False))
 
-    os.makedirs("results", exist_ok=True)
+    results_dir = os.path.join(PROJECT_ROOT, "results")
+    os.makedirs(results_dir, exist_ok=True)
 
     results_df.to_csv(
-        "results/prediction_noise_trials.csv",
+        os.path.join(results_dir, "prediction_noise_trials.csv"),
         index=False
     )
 
     summary.to_csv(
-        "results/prediction_noise_summary.csv",
+        os.path.join(results_dir, "prediction_noise_summary.csv"),
         index=False
     )
 

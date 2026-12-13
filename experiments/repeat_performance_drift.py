@@ -2,10 +2,16 @@
 import time
 import joblib
 import pandas as pd
+import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from workers.worker import Worker
 
-model = joblib.load("models/gradient_boosting_model.pkl")
+model = joblib.load(os.path.join(PROJECT_ROOT, "models", "gradient_boosting_model.pkl"))
 
 TASKS = [
     ("TASK-001", 5, "small"),
@@ -25,6 +31,7 @@ TASKS = [
 TRIALS = 10
 
 all_results = []
+trial_makespans = {}
 
 print("REPEATED WORKER PERFORMANCE DRIFT EXPERIMENT")
 print("=" * 60)
@@ -97,6 +104,7 @@ for trial in range(1, TRIALS + 1):
         })
 
     makespan = time.perf_counter() - start_time
+    trial_makespans[trial] = makespan
 
     completed = sum(
         r["status"] == "completed"
@@ -120,17 +128,10 @@ for trial in range(1, TRIALS + 1):
 df = pd.DataFrame(all_results)
 
 summary = df.groupby("trial").agg(
-    makespan=("actual_time", "sum"),
     prediction_mae=("absolute_error", "mean"),
     completed_tasks=("status", lambda x: (x == "completed").sum())
 ).reset_index()
-
-# Use measured wall-clock duration for each trial's makespan
-# by calculating from task timings is not equivalent to wall time.
-# The summary below reports the recorded task execution totals.
-summary = summary.rename(
-    columns={"makespan": "total_execution_time"}
-)
+summary["total_execution_time"] = summary["trial"].map(trial_makespans)
 
 print("\nREPEATED EXPERIMENT SUMMARY")
 print("=" * 60)
@@ -160,13 +161,16 @@ print(
     f"{summary['completed_tasks'].mean():.2f}/12"
 )
 
+results_dir = os.path.join(PROJECT_ROOT, "results")
+os.makedirs(results_dir, exist_ok=True)
+
 df.to_csv(
-    "results/performance_drift_trials.csv",
+    os.path.join(results_dir, "performance_drift_trials.csv"),
     index=False
 )
 
 summary.to_csv(
-    "results/performance_drift_summary.csv",
+    os.path.join(results_dir, "performance_drift_summary.csv"),
     index=False
 )
 

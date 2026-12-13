@@ -3,7 +3,11 @@ import csv
 import os
 import time
 import sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 from workers.worker import Worker
 
 workers = [
@@ -20,7 +24,8 @@ task_sizes = {
 
 repetitions = 10
 
-os.makedirs("data", exist_ok=True)
+data_dir = os.path.join(PROJECT_ROOT, "data")
+os.makedirs(data_dir, exist_ok=True)
 
 dataset = []
 
@@ -56,7 +61,7 @@ for category, task_size in task_sizes.items():
                 f"{result['execution_time']:.6f} seconds"
             )
 
-output_file = "data/task_execution_dataset.csv"
+output_file = os.path.join(data_dir, "task_execution_dataset.csv")
 
 with open(output_file, "w", newline="") as file:
 

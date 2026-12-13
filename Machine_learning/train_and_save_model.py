@@ -2,6 +2,11 @@
 import pandas as pd
 import joblib
 import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.preprocessing import OneHotEncoder
@@ -11,7 +16,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.ensemble import GradientBoostingRegressor
 
 # Load dataset
-df = pd.read_csv("data/task_execution_dataset.csv")
+df = pd.read_csv(os.path.join(PROJECT_ROOT, "data", "task_execution_dataset.csv"))
 
 # Select features and target
 X = df[["task_size", "worker_speed", "worker_id", "task_category"]]
@@ -63,9 +68,10 @@ model = Pipeline([
 model.fit(X_train, y_train)
 
 # Save trained model
-os.makedirs("models", exist_ok=True)
+models_dir = os.path.join(PROJECT_ROOT, "models")
+os.makedirs(models_dir, exist_ok=True)
 
-joblib.dump(model, "models/gradient_boosting_model.pkl")
+joblib.dump(model, os.path.join(models_dir, "gradient_boosting_model.pkl"))
 
 print("Model trained and saved successfully!")
 print("Saved to: models/gradient_boosting_model.pkl")

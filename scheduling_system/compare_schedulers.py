@@ -2,8 +2,13 @@
 import pandas as pd
 import joblib
 import os
+import sys
 
-from run_experiments import ExperimentRunner
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from scheduling_system.run_experiments import ExperimentRunner
 
 
 TASKS = [
@@ -78,7 +83,7 @@ def least_loaded():
 def ml_scheduler():
 
     model = joblib.load(
-        "models/gradient_boosting_model.pkl"
+        os.path.join(PROJECT_ROOT, "models", "gradient_boosting_model.pkl")
     )
 
     assignments = []
@@ -198,10 +203,10 @@ if __name__ == "__main__":
 
     results_df = pd.DataFrame(results)
 
-    os.makedirs("results", exist_ok=True)
+    os.makedirs(os.path.join(PROJECT_ROOT, "results"), exist_ok=True)
 
     results_df.to_csv(
-        "results/scheduling_comparison.csv",
+        os.path.join(PROJECT_ROOT, "results", "scheduling_comparison.csv"),
         index=False
     )
 

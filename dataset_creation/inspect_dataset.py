@@ -1,7 +1,9 @@
 
 import pandas as pd
+import os
 
-file_path = "data/task_execution_dataset.csv"
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+file_path = os.path.join(PROJECT_ROOT, "data", "task_execution_dataset.csv")
 
 df = pd.read_csv(file_path)
 

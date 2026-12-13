@@ -90,11 +90,11 @@ The system evaluates performance using:
 ```text
 AI-DS-Final-Project/
 │
-├── Dataset creation/
+├── dataset_creation/
 │   ├── generate_dataset.py
 │   └── inspect_dataset.py
 │
-├── Machine learning/
+├── Machine_learning/
 │   ├── train_models.py
 │   ├── train_and_save_model.py
 │   └── inspect_model.py
@@ -164,13 +164,13 @@ Run commands from the project root directory.
 ### Generate the dataset
 
 ```bash
-python "Dataset creation/generate_dataset.py"
+python "dataset_creation/generate_dataset.py"
 ```
 
 ### Train and save the machine learning model
 
 ```bash
-python "Machine learning/train_and_save_model.py"
+python "Machine_learning/train_and_save_model.py"
 ```
 
 ### Compare scheduling algorithms

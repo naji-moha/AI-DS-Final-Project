@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+  <marker id="dasharrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  <style>
+    .title{font:700 30px Arial,sans-serif;fill:#0f172a}
+    .subtitle{font:16px Arial,sans-serif;fill:#475569}
+    .section{font:700 21px Arial,sans-serif;fill:#1e293b}
+    .box{fill:#eff6ff;stroke:#60a5fa;stroke-width:2;rx:13}
+    .green{fill:#ecfdf5;stroke:#34d399;stroke-width:2;rx:13}
+    .gold{fill:#fffbeb;stroke:#f59e0b;stroke-width:2;rx:13}
+    .grey{fill:#f8fafc;stroke:#94a3b8;stroke-width:2;rx:13}
+    .label{font:600 16px Arial,sans-serif;fill:#0f172a;text-anchor:middle}
+    .small{font:14px Arial,sans-serif;fill:#334155;text-anchor:middle}
+    .note{font:13px Arial,sans-serif;fill:#475569}
+    .line{stroke:#334155;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+    .dash{stroke:#64748b;stroke-width:2;stroke-dasharray:8 7;fill:none;marker-end:url(#dasharrow)}
+  </style>
+</defs>
+<rect width="1600" height="1050" fill="#ffffff"/>
+<text x="800" y="48" class="title" text-anchor="middle">Machine Learning-Based Task Scheduling Architecture</text>
+<text x="800" y="78" class="subtitle" text-anchor="middle">Execution-time prediction and worker selection in a simulated heterogeneous computing system</text>
+
+<!-- Offline training -->
+<rect x="55" y="110" width="1490" height="285" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="85" y="148" class="section">A. Offline Model Training</text>
+<rect x="95" y="190" width="220" height="105" class="box"/>
+<text x="205" y="228" class="label">Task Execution</text><text x="205" y="251" class="label">Dataset</text><text x="205" y="276" class="small">Task size + worker features</text>
+<rect x="385" y="190" width="220" height="105" class="box"/>
+<text x="495" y="230" class="label">Data Preprocessing</text><text x="495" y="257" class="small">Imputation + encoding</text>
+<rect x="675" y="190" width="220" height="105" class="box"/>
+<text x="785" y="230" class="label">Model Training</text><text x="785" y="257" class="small">Regression models</text>
+<rect x="965" y="190" width="220" height="105" class="gold"/>
+<text x="1075" y="230" class="label">Model Evaluation</text><text x="1075" y="257" class="small">MAE, RMSE and R²</text>
+<rect x="1255" y="190" width="220" height="105" class="green"/>
+<text x="1365" y="230" class="label">Saved Gradient</text><text x="1365" y="253" class="label">Boosting Model</text><text x="1365" y="276" class="small">Used by scheduler</text>
+<path d="M315 242 H385" class="line"/><path d="M605 242 H675" class="line"/><path d="M895 242 H965" class="line"/><path d="M1185 242 H1255" class="line"/>
+
+<!-- Runtime -->
+<rect x="55" y="430" width="1490" height="510" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="85" y="470" class="section">B. Runtime Scheduling and Execution</text>
+<rect x="95" y="525" width="205" height="95" class="box"/>
+<text x="197" y="562" class="label">Task Input</text><text x="197" y="588" class="small">Task size / category</text>
+<rect x="365" y="525" width="225" height="95" class="box"/>
+<text x="477" y="562" class="label">Feature Preparation</text><text x="477" y="588" class="small">Build features per worker</text>
+<rect x="655" y="525" width="225" height="95" class="green"/>
+<text x="767" y="562" class="label">Trained ML Model</text><text x="767" y="588" class="small">Predict execution time</text>
+<rect x="945" y="525" width="235" height="95" class="gold"/>
+<text x="1062" y="558" class="label">Worker Selection</text><text x="1062" y="583" class="small">Minimise load + predicted time</text>
+<path d="M300 572 H365" class="line"/><path d="M590 572 H655" class="line"/><path d="M880 572 H945" class="line"/>
+
+<!-- worker pool -->
+<rect x="1260" y="500" width="235" height="245" class="grey"/>
+<text x="1377" y="535" class="label">Available Worker Pool</text>
+<rect x="1290" y="560" width="175" height="45" class="box"/><text x="1377" y="588" class="label">Worker 1 · 1.00</text>
+<rect x="1290" y="620" width="175" height="45" class="box"/><text x="1377" y="648" class="label">Worker 2 · 0.65</text>
+<rect x="1290" y="680" width="175" height="45" class="box"/><text x="1377" y="708" class="label">Worker 3 · 0.35</text>
+<path d="M1180 572 H1260" class="line"/>
+<path d="M1260 720 H1215 V790 H1135" class="line"/>
+
+<rect x="875" y="755" width="260" height="85" class="box"/>
+<text x="1005" y="790" class="label">Task Execution</text><text x="1005" y="816" class="small">Selected worker runs task</text>
+<rect x="520" y="755" width="260" height="85" class="green"/>
+<text x="650" y="790" class="label">Results and Monitoring</text><text x="650" y="816" class="small">Record measured execution time</text>
+<path d="M875 797 H780" class="line"/>
+
+<!-- feedback -->
+<path d="M650 840 V885 H205 V295" class="dash"/>
+<text x="425" y="875" class="note" text-anchor="middle">Measured execution results can be collected for future dataset updates / retraining</text>
+<path d="M1365 295 V470 H767 V525" class="dash"/>
+<text x="1090" y="454" class="note">Load saved model</text>
+<text x="85" y="975" class="note">Worker speed factors are simulation parameters. Dashed arrows indicate model loading or data collection for future training, not automatic online retraining.</text>
+</svg>

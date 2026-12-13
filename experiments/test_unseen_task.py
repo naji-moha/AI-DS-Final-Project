@@ -2,11 +2,16 @@
 import pandas as pd
 import joblib
 import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from workers.worker import Worker
 
 # Load the trained model
-model = joblib.load("models/gradient_boosting_model.pkl")
+model = joblib.load(os.path.join(PROJECT_ROOT, "models", "gradient_boosting_model.pkl"))
 
 # Worker configurations
 workers = {
@@ -69,10 +74,11 @@ print("\nEXPERIMENT SUMMARY")
 print("=" * 55)
 print(f"Mean Absolute Error: {mae:.6f}s")
 
-os.makedirs("results", exist_ok=True)
+results_dir = os.path.join(PROJECT_ROOT, "results")
+os.makedirs(results_dir, exist_ok=True)
 
 results_df.to_csv(
-    "results/unseen_task_results.csv",
+    os.path.join(results_dir, "unseen_task_results.csv"),
     index=False
 )
 

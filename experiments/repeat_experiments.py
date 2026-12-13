@@ -1,7 +1,12 @@
 
 import random
 import os
+import sys
 import pandas as pd
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from scheduling_system.compare_schedulers import (
     TASKS,
@@ -72,8 +77,11 @@ df = pd.DataFrame(raw_results)
 
 os.makedirs("results", exist_ok=True)
 
+results_dir = os.path.join(PROJECT_ROOT, "results")
+os.makedirs(results_dir, exist_ok=True)
+
 df.to_csv(
-    "results/scheduling_trials.csv",
+    os.path.join(results_dir, "scheduling_trials.csv"),
     index=False
 )
 
@@ -94,7 +102,7 @@ summary.columns = [
 summary = summary.reset_index()
 
 summary.to_csv(
-    "results/scheduling_summary.csv",
+    os.path.join(results_dir, "scheduling_summary.csv"),
     index=False
 )
 

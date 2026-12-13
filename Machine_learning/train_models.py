@@ -1,6 +1,12 @@
 
 import pandas as pd
 import numpy as np
+import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.preprocessing import OneHotEncoder
@@ -13,7 +19,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 
 # Load dataset
-df = pd.read_csv("data/task_execution_dataset.csv")
+df = pd.read_csv(os.path.join(PROJECT_ROOT, "data", "task_execution_dataset.csv"))
 
 # Features and target
 X = df[["task_size", "worker_speed", "worker_id", "task_category"]]
@@ -121,3 +127,8 @@ print("-" * 50)
 
 results_df = pd.DataFrame(results)
 print(results_df.sort_values("MAE"))
+
+results_dir = os.path.join(PROJECT_ROOT, "results")
+os.makedirs(results_dir, exist_ok=True)
+results_df.to_csv(os.path.join(results_dir, "model_comparison.csv"), index=False)
+print("\nSaved: results/model_comparison.csv")

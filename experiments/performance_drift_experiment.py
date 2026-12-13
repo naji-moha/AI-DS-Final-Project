@@ -2,10 +2,16 @@
 import time
 import joblib
 import pandas as pd
+import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from workers.worker import Worker
 
-model = joblib.load("models/gradient_boosting_model.pkl")
+model = joblib.load(os.path.join(PROJECT_ROOT, "models", "gradient_boosting_model.pkl"))
 
 worker_configs = {
     1: 1.0,
@@ -124,8 +130,11 @@ for worker_id in workers:
 
 df = pd.DataFrame(results)
 
+results_dir = os.path.join(PROJECT_ROOT, "results")
+os.makedirs(results_dir, exist_ok=True)
+
 df.to_csv(
-    "results/performance_drift_results.csv",
+    os.path.join(results_dir, "performance_drift_results.csv"),
     index=False
 )
 
